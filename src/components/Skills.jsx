@@ -4,7 +4,6 @@ import {
   Workflow,
   Database,
   Boxes,
-  ShieldCheck,
   Cloud,
   BarChart3,
   BrainCircuit,
@@ -13,14 +12,13 @@ import { skills } from '../data/content'
 import Reveal from './Reveal'
 
 const ICONS = {
-  Languages: Code2,
-  'Data Engineering & ETL': Workflow,
-  'Lakehouse & Warehousing': Database,
+  'Core Data Engineering': Workflow,
+  'Streaming & Orchestration': Workflow,
+  'Data Platforms & Modeling': Database,
   'Data Modeling': Boxes,
-  'Data Quality & Governance': ShieldCheck,
-  'Cloud & DevOps': Cloud,
-  'Databases & BI': BarChart3,
-  'Machine Learning & AI': BrainCircuit,
+  'Cloud & Engineering': Cloud,
+  'Databases & Analytics': BarChart3,
+  'AI & Machine Learning': BrainCircuit,
 }
 
 function SkillCard({ group, i }) {
@@ -84,8 +82,8 @@ export default function Skills() {
               A full-stack <span className="gradient-text">data toolkit</span>.
             </h2>
             <p className="mt-5 max-w-xl text-white/55">
-              Everything I build with, battle-tested in production — from streaming ingestion and
-              Spark to dimensional modeling, governance, and BI.
+              Tools and methods across data engineering, document processing, and AI — from Spark
+              and cloud data platforms to dimensional modeling and BI.
             </p>
           </Reveal>
           <span className="hidden select-none font-display text-[7rem] leading-none text-white/[0.04] md:block">
@@ -93,7 +91,7 @@ export default function Skills() {
           </span>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((group, i) => (
             <SkillCard key={group.title} group={group} i={i} />
           ))}

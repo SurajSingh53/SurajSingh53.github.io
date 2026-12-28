@@ -5,16 +5,12 @@ import Reveal from './Reveal'
 import ProjectVisual from './ProjectVisual'
 
 function MetaBadges({ p }) {
+  if (!p.year) return null
   return (
     <div className="flex items-center gap-2">
       <span className="rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-xs text-white/70 backdrop-blur">
         {p.year}
       </span>
-      {p.template && (
-        <span className="rounded-full border border-indigo-300/20 bg-indigo-400/10 px-2.5 py-1 text-[10px] uppercase tracking-widest text-indigo-200/80 backdrop-blur">
-          Concept
-        </span>
-      )}
     </div>
   )
 }
@@ -38,15 +34,11 @@ function ProjectCard({ p, i }) {
 
   return (
     <Reveal i={i % 2}>
-      <a
-        href={p.repoUrl}
-        target="_blank"
-        rel="noreferrer"
+      <article
         ref={ref}
         onMouseMove={onMove}
         onMouseLeave={reset}
         style={style}
-        aria-label={`${p.title} — open on GitHub`}
         className="project-card glass group flex h-full flex-col overflow-hidden"
       >
         <div className="relative h-44 w-full">
@@ -55,10 +47,13 @@ function ProjectCard({ p, i }) {
           <div className="absolute left-4 top-4">
             <MetaBadges p={p} />
           </div>
-          <ArrowUpRight
-            className="absolute right-4 top-4 h-5 w-5 text-white/60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
-            strokeWidth={1.75}
-          />
+          {p.repoUrl && (
+            <ArrowUpRight
+              aria-hidden="true"
+              className="absolute right-4 top-4 h-5 w-5 text-white/60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+              strokeWidth={1.75}
+            />
+          )}
         </div>
 
         <div className="relative flex flex-1 flex-col p-6 md:p-7">
@@ -67,9 +62,7 @@ function ProjectCard({ p, i }) {
           </h3>
           <p className="mt-3 leading-relaxed text-white/60">{p.summary}</p>
 
-          <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100">
-            <p className="overflow-hidden pt-3 text-sm leading-relaxed text-white/45">{p.detail}</p>
-          </div>
+          <p className="pt-3 text-sm leading-relaxed text-white/55">{p.detail}</p>
 
           <div className="mt-auto flex flex-wrap gap-2 pt-6">
             {p.tags.map((t) => (
@@ -81,8 +74,33 @@ function ProjectCard({ p, i }) {
               </span>
             ))}
           </div>
+          {p.logos?.length > 0 && (
+            <div className="mt-5 flex items-center gap-3" aria-label="Platform logos">
+              {p.logos.map((logo) => (
+                <img
+                  key={logo.label}
+                  src={logo.src}
+                  alt={logo.label}
+                  title={logo.label}
+                  loading="lazy"
+                  className="h-5 w-auto max-w-24 object-contain opacity-75"
+                />
+              ))}
+            </div>
+          )}
+          {p.repoUrl && (
+            <a
+              href={p.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${p.title} source on GitHub`}
+              className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-white/75 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+            >
+              View source <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+            </a>
+          )}
         </div>
-      </a>
+      </article>
     </Reveal>
   )
 }
@@ -98,8 +116,8 @@ export default function Projects() {
               Pipelines, platforms & <span className="gradient-text">products</span>.
             </h2>
             <p className="mt-5 max-w-xl text-white/55">
-              Real systems, shipped end-to-end — Lakehouses, streaming engines, and AI that actually
-              answers. Every tile opens straight to the code.
+              Production data and AI platforms alongside lakehouse, document retrieval, and
+              streaming projects. Open-source links are included where available.
             </p>
           </Reveal>
           <span className="hidden select-none font-display text-[7rem] leading-none text-white/[0.04] md:block">

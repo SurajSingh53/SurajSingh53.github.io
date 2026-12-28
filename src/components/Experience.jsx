@@ -56,6 +56,9 @@ function TimelineItem({ item, i }) {
         <p className="mt-1 text-sm text-white/55">
           <span className="gradient-text font-medium">{item.company}</span> · {item.location}
         </p>
+        {item.progression && (
+          <p className="mt-2 text-sm text-white/45">{item.progression}</p>
+        )}
 
         <ul className="mt-5 space-y-3">
           {item.points.map((pt, idx) => (
@@ -87,7 +90,7 @@ export default function Experience() {
             Where I've <span className="gradient-text">shipped</span>.
           </h2>
           <p className="mt-5 max-w-xl text-white/55">
-            Two teams, one obsession — data systems that stay calm under production pressure.
+            Experience across data engineering and applied machine-learning teams.
           </p>
         </Reveal>
 

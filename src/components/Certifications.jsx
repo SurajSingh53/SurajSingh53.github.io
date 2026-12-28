@@ -37,13 +37,13 @@ export default function Certifications() {
             Certified, <span className="gradient-text">proven</span>, recognized.
           </h2>
           <p className="mt-5 max-w-xl text-white/55">
-            The receipts — vendor-verified proof behind every pipeline I build.
+            Certifications and technical badges across data engineering, cloud platforms, analytics, and Snowflake.
           </p>
         </Reveal>
 
         {/* Certification badges */}
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {certifications.map((c, i) => (
+          {certifications.filter((c) => !c.additional).map((c, i) => (
             <motion.a
               key={c.name + c.code}
               href={c.verifyUrl}
@@ -75,6 +75,12 @@ export default function Certifications() {
             </motion.a>
           ))}
         </div>
+        {certifications.filter((c) => c.additional).map((c) => (
+          <p key={c.name} className="mt-5 flex items-center gap-2 text-sm text-white/45">
+            <img src={c.logo} alt="" loading="lazy" className="h-4 w-4 object-contain" />
+            Additional learning: {c.name}
+          </p>
+        ))}
 
         {/* Education + Achievements */}
         <div className="mt-6 grid md:grid-cols-2 gap-4">
@@ -83,14 +89,19 @@ export default function Certifications() {
               <p className="eyebrow flex items-center gap-2">
                 <GraduationCap className="w-4 h-4 text-indigo-300" strokeWidth={1.75} /> Education
               </p>
-              <h3 className="mt-3 font-display text-xl font-semibold">{education.school}</h3>
-              <p className="mt-1 text-white/60">{education.degree}</p>
-              <div className="mt-4 flex items-center gap-3 text-sm">
-                <span className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-white/60">
-                  {education.period}
-                </span>
-                <span className="gradient-text font-medium">{education.score}</span>
-              </div>
+              <ul className="mt-4 divide-y divide-white/[0.08]">
+                {education.map((item) => (
+                  <li key={item.level} className="grid grid-cols-[1fr_auto] items-center gap-3 py-3 first:pt-0 last:pb-0">
+                    <div className="min-w-0">
+                      <div className="font-medium">{item.level} <span className="text-white/45">· {item.institution}</span></div>
+                      <p className="mt-1 text-sm text-white/50">
+                        {[item.program, item.period].filter(Boolean).join(' · ')}
+                      </p>
+                    </div>
+                    <span className="gradient-text text-sm font-medium whitespace-nowrap">{item.score}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
 

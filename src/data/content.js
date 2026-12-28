@@ -1,32 +1,30 @@
-// All content sourced from Suraj Singh's resume (abc.tex).
-// NOTE: projects marked `template: true` are aesthetic portfolio additions —
-// swap their copy/links with your real work whenever you like.
+// Portfolio content aligned with Suraj Singh's current resume.
 
 export const profile = {
   name: 'Suraj Singh',
   firstName: 'Suraj',
   lastName: 'Singh',
   role: 'Data Engineer',
-  specialization: 'Big Data & Analytics',
+  specialization: 'Data Engineering & AI',
   location: 'Bangalore, India',
   stack: [
     'Python',
-    'SQL',
     'PySpark',
-    'Snowflake',
-    'Microsoft Fabric',
-    'Databricks',
     'Azure',
-    'AWS',
+    'Databricks',
+    'Microsoft Fabric',
+    'Snowflake',
+    'Hugging Face',
+    'AI / LLMs',
   ],
   summary:
-    'Data Engineer with more than a year of experience building batch and incremental ETL/ELT pipelines and Lakehouse solutions on Microsoft Fabric, Azure, Snowflake, and Databricks. Focused on dimensional data modeling, data quality, and performance optimization for production-grade analytics.',
+    'Data Engineer with 1+ year of experience building Python and PySpark pipelines, batch and incremental loading workflows, cloud integrations, and lakehouse solutions across Microsoft Fabric, Azure, Snowflake, and GCP. Experienced in data validation, dimensional modeling, monitoring, REST API integrations, and document processing for analytics and AI applications.',
   intro:
-    "I build the invisible machinery behind analytics — batch & streaming pipelines, Lakehouse platforms, and data models that stay fast at scale. Right now I'm engineering cloud-native data systems at Endava.",
+    'I build cloud-native data and AI systems that move from raw signals to reliable decisions, across lakehouses, computer vision, and language-powered analytics.',
   stats: [
-    { value: '80K+', label: 'Records processed daily' },
-    { value: '99%+', label: 'Pipeline reliability' },
-    { value: '6', label: 'Cloud & data certifications' },
+    { value: '1.5+', label: 'Years across data engineering & AI/ML' },
+    { value: '7', label: 'Certifications & badges' },
+    { value: '9', label: 'Featured projects' },
     { value: '9.5', label: 'CGPA / 10' },
   ],
   contacts: {
@@ -39,96 +37,69 @@ export const profile = {
 
 export const skills = [
   {
-    title: 'Languages',
-    items: ['Python', 'SQL', 'Spark SQL', 'C++', 'Java'],
+    title: 'Core Data Engineering',
+    items: ['Python', 'SQL', 'Apache Spark', 'ETL / ELT', 'SSIS', 'Batch Processing', 'Incremental Loading', 'CDC', 'Monitoring'],
   },
   {
-    title: 'Data Engineering & ETL',
+    title: 'Streaming & Orchestration',
     items: [
-      'PySpark',
-      'Apache Spark',
-      'Structured Streaming',
-      'ETL / ELT',
-      'Batch & Incremental Loading',
-      'CDC',
       'Apache Kafka',
+      'Spark Structured Streaming',
       'Apache Airflow',
       'dbt',
-      'SSIS',
     ],
   },
   {
-    title: 'Lakehouse & Warehousing',
+    title: 'Data Platforms & Modeling',
     items: [
-      'Delta Lake',
-      'Medallion Architecture',
-      'Data Lake',
-      'Data Warehousing',
-      'Microsoft Fabric (OneLake)',
+      'Microsoft Fabric',
+      'OneLake',
       'Snowflake',
       'Databricks',
-    ],
-  },
-  {
-    title: 'Data Modeling',
-    items: [
+      'Delta Lake',
+      'Lakehouse Architecture',
       'Dimensional Modeling',
       'Star Schema',
-      'Fact & Dimension Tables',
-      'SCD',
       'Data Marts',
-      'Schema Evolution',
-      'Partitioning',
     ],
   },
   {
-    title: 'Data Quality & Governance',
-    items: [
-      'Data Validation',
-      'Data Quality',
-      'Data Governance',
-      'Data Lineage',
-      'Metadata Management',
-      'Monitoring & Alerting',
-      'Query Optimization',
-    ],
+    title: 'Cloud & Engineering',
+    items: ['Azure', 'GCP', 'AWS', 'Git', 'Docker', 'Linux', 'CI/CD', 'FastAPI', 'REST APIs'],
   },
   {
-    title: 'Cloud & DevOps',
-    items: ['Azure', 'AWS', 'GCP', 'Git', 'Docker', 'CI/CD', 'Linux', 'FastAPI', 'REST APIs'],
-  },
-  {
-    title: 'Databases & BI',
+    title: 'Databases & Analytics',
     items: [
       'PostgreSQL',
       'MySQL',
       'SQL Server',
+      'SSMS',
       'MongoDB',
-      'Redis',
       'Power BI',
       'Tableau',
+      'SSRS',
     ],
   },
   {
-    title: 'Machine Learning & AI',
-    items: ['Machine Learning', 'NLP', 'LLMs', 'RAG', 'Vector Search', 'Hugging Face'],
+    title: 'AI & Machine Learning',
+    items: ['Presidio', 'LLMs', 'RAG', 'Semantic Search', 'Vector Databases', 'Sentence Transformers', 'Hugging Face'],
   },
 ]
 
 export const experience = [
   {
-    role: 'Junior Data Engineer',
-    company: 'Endava LLC',
+    role: 'Data Engineer',
+    progression: 'Promoted from Junior Data Engineer',
+    company: 'Endava',
     logoUrl: '/logos/endava.png',
     location: 'Bangalore, India',
     period: 'Feb 2025 — Present',
     current: true,
     points: [
-      'Engineered an AI-powered student application and course-recommendation platform on Microsoft Azure (Copilot Studio, Dynamics 365 CRM, Power Apps), building data-integration workflows across 5+ admission processes handling 10K+ student records and cutting manual review effort by 35%.',
-      'Migrated 15+ services of a grant-management platform to GCP, re-architecting Python batch and incremental pipelines with monitoring and error handling that reduced document-processing time by 45% and infrastructure costs by 20%.',
-      'Co-designed a modular AI guardrail and data-governance framework adopted across 3+ enterprise initiatives, with deterministic validation pipelines and locally deployed LLMs (Ollama) that flagged 95%+ of sensitive PII/PHI.',
-      'Built cloud-native batch and incremental ETL pipelines (Python, FastAPI, REST APIs) with data-quality checks, ingesting and transforming 50K+ business records daily at 99%+ pipeline reliability.',
-      'Partnered with solution architects, platform engineers, and client stakeholders across Azure and GCP, using Git-based CI/CD and Agile delivery to ship production-ready data and AI solutions.',
+      'Developed a Flask service on Google Cloud Run using PyMuPDF, OCRmyPDF, Tesseract, and Gemini to extract fiscal year, revenue, expenses, and operating surplus from NGO reports.',
+      'Co-developed an AI guardrail framework covering PII/PHI, prompt limits, normalization, toxicity, prompt injection, jailbreaks, secrets, harmful content, and data leakage. Evaluated models with 50 test prompts and created 25 credential-spill and 30,000 safe prompts for regression testing.',
+      'Implemented and documented a local RAG pipeline with Python, Ollama, PostgreSQL, pgvector, and Podman. Measured processing latency at approximately 8 minutes per 1 MB PDF and 10–15 minutes per query.',
+      'Supported a pharmacy computer-vision project through image annotation, model evaluation, and development support for broken-pill and colour, shape, and size-anomaly detection; researched model licensing for commercial deployment.',
     ],
   },
   {
@@ -139,23 +110,67 @@ export const experience = [
     period: 'Sep 2023 — Mar 2024',
     current: false,
     points: [
-      'Built a custom text-generation system using Markov Models and Hidden Markov Models on 100K+ Reddit posts in Python, cutting manual content-generation effort by 30%.',
-      'Developed an NLP sentiment-analysis pipeline processing 1,000+ URLs per run, engineering 10+ sentiment features with overall polarity scoring for downstream analytics.',
-      'Designed reproducible ML pipelines processing 50K+ text records end-to-end — data ingestion, feature engineering, model evaluation, and experiment tracking.',
+      'Built a Python text-generation system using Markov Models and Hidden Markov Models, trained on more than 100,000 Reddit posts.',
+      'Developed an NLP sentiment-analysis pipeline processing more than 1,000 URLs per run and generating sentiment features and polarity scores for downstream analysis.',
+      'Created reproducible machine-learning workflows for text datasets, covering data ingestion, feature engineering, model evaluation, and experiment tracking.',
     ],
   },
 ]
 
-const GITHUB = 'https://github.com/SurajSingh53'
-
 export const projects = [
+  {
+    title: 'Pharmacy Pill Inspection & Analytics',
+    kind: 'vision',
+    repoUrl: null,
+    logos: [
+      { src: '/logos/microsoft.svg', label: 'Microsoft Azure' },
+      { src: '/logos/databricks.svg', label: 'Databricks' },
+      { src: '/logos/huggingface.svg', label: 'Hugging Face' },
+    ],
+    summary:
+      'Production computer-vision pipeline for Walgreens, receiving pill-bottle images from multiple micro-fulfillment centers and flagging broken, incorrect, or mixed pills.',
+    detail:
+      'Built on Azure and Databricks with Hugging Face computer-vision models tuned using Optuna. Inspection results were stored in tables and surfaced through dashboards for operational analysis.',
+    tags: ['Azure', 'Databricks', 'Hugging Face', 'Computer Vision', 'Optuna', 'Dashboards'],
+    accent: 'from-rose-500/30 to-amber-500/20',
+    template: false,
+  },
+  {
+    title: 'Convex Insurance Analytics Platform',
+    kind: 'cortex',
+    repoUrl: null,
+    logos: [{ src: '/logos/snowflake.svg', label: 'Snowflake' }],
+    summary:
+      'Snowflake-based analytics platform for Convex, bringing insurance data, analysis, dashboards, and business insights into a shared environment.',
+    detail:
+      'Used Snowflake Warehouse and Cortex AI to support natural-language questions over data, with Snowflake Streamlit apps providing an interactive interface for analysis and insights.',
+    tags: ['Snowflake Warehouse', 'Cortex AI', 'Streamlit', 'Natural Language Analytics'],
+    accent: 'from-cyan-500/30 to-blue-500/20',
+    template: false,
+  },
+  {
+    title: 'King’s College London Course Assistant',
+    kind: 'chatbot',
+    repoUrl: null,
+    logos: [{ src: '/logos/microsoft.svg', label: 'Microsoft Power Platform' }],
+    summary:
+      'Chatbot for King’s College London that helps users find course information, fee structures, and answers to common queries.',
+    detail:
+      'Connected the assistant to existing systems using Power Apps, Dataverse, and Power Automate to provide a seamless route from user questions to relevant information.',
+    tags: ['Power Apps', 'Dataverse', 'Power Automate', 'Chatbot'],
+    accent: 'from-red-500/25 to-orange-400/20',
+    template: false,
+  },
   {
     title: 'Manufacturing Analytics Platform',
     kind: 'lakehouse',
-    repoUrl: GITHUB,
-    year: '2026',
+    repoUrl: null,
+    logos: [
+      { src: '/logos/microsoft.svg', label: 'Microsoft Fabric' },
+      { src: '/logos/snowflake.svg', label: 'Snowflake' },
+    ],
     summary:
-      'Lakehouse analytics platform on Microsoft Fabric (OneLake) and Snowflake using Medallion Architecture with Delta Lake to unify raw manufacturing data into analytics-ready layers.',
+      'Lakehouse analytics platform using Microsoft Fabric OneLake, Snowflake, and Delta Lake to organize raw manufacturing data into analytics-ready Bronze, Silver, and Gold layers.',
     detail:
       'Built batch and incremental PySpark & Spark SQL ETL pipelines with partitioning, schema evolution, and data-quality checks, modeling Star-Schema Gold marts consumed by Power BI.',
     tags: ['PySpark', 'Microsoft Fabric', 'Delta Lake', 'Snowflake', 'Power BI'],
@@ -163,15 +178,18 @@ export const projects = [
     template: false,
   },
   {
-    title: 'Alex — RAG Assistant',
+    title: 'Document RAG Assistant',
     kind: 'rag',
     repoUrl: 'https://github.com/SurajSingh53/alex',
-    year: '2025',
+    logos: [
+      { src: '/logos/python.svg', label: 'Python' },
+      { src: '/logos/huggingface.svg', label: 'Hugging Face' },
+    ],
     summary:
-      'LLM-powered document-intelligence platform for contextual question answering and knowledge retrieval over unstructured documents.',
+      'Document question-answering application that ingests unstructured documents, creates semantic embeddings, and retrieves relevant passages for context-aware responses.',
     detail:
-      'Implemented a RAG pipeline with semantic search using Sentence Transformers and a vector database (Pinecone / Chroma), delivering source-grounded responses to reduce hallucinations.',
-    tags: ['Python', 'LLMs', 'RAG', 'Vector Search', 'NLP'],
+      'Implemented chunking, embedding generation, Chroma vector search, and source-grounded response generation to improve retrieval quality and reduce unsupported answers.',
+    tags: ['Python', 'NLP', 'Sentence Transformers', 'Chroma'],
     accent: 'from-violet-500/30 to-fuchsia-500/20',
     template: false,
   },
@@ -179,11 +197,14 @@ export const projects = [
     title: 'Real-Time Market Data Pipeline',
     kind: 'streaming',
     repoUrl: 'https://github.com/SurajSingh53/end-to-end-pipeline',
-    year: '2025',
+    logos: [
+      { src: '/logos/apachekafka.svg', label: 'Apache Kafka' },
+      { src: '/logos/snowflake.svg', label: 'Snowflake' },
+    ],
     summary:
-      'Real-time market-data platform using Apache Kafka and Spark Structured Streaming with incremental loading and CDC into Snowflake.',
+      'Streaming pipeline using Apache Kafka and Spark Structured Streaming to process market-data events and load transformed data into Snowflake.',
     detail:
-      'Orchestrated batch and streaming workflows with Apache Airflow and implemented modular SQL transformations with dbt tests for data quality and analytics-ready datasets.',
+      'Orchestrated batch and streaming workflows with Apache Airflow and built modular dbt transformations with data-quality tests for analytics-ready datasets.',
     tags: ['Kafka', 'Structured Streaming', 'Airflow', 'Snowflake', 'dbt'],
     accent: 'from-sky-500/30 to-emerald-500/20',
     template: false,
@@ -191,7 +212,7 @@ export const projects = [
   {
     title: 'Streaming Fraud Detection Engine',
     kind: 'fraud',
-    repoUrl: GITHUB,
+    repoUrl: 'https://github.com/SurajSingh53',
     year: '2025',
     summary:
       'Sub-second anomaly-scoring service on high-velocity transaction streams, flagging suspicious activity before settlement.',
@@ -204,7 +225,7 @@ export const projects = [
   {
     title: 'Serverless Lakehouse on Azure',
     kind: 'serverless',
-    repoUrl: GITHUB,
+    repoUrl: 'https://github.com/SurajSingh53',
     year: '2024',
     summary:
       'Cost-efficient, fully serverless Lakehouse blueprint automating ingestion, transformation, and governance across domains.',
@@ -217,7 +238,7 @@ export const projects = [
   {
     title: 'Retail Demand Forecasting Warehouse',
     kind: 'warehouse',
-    repoUrl: GITHUB,
+    repoUrl: 'https://github.com/SurajSingh53',
     year: '2024',
     summary:
       'Analytics warehouse powering SKU-level demand forecasts and inventory insights for merchandising teams.',
@@ -271,28 +292,57 @@ export const certifications = [
     verifyUrl: 'https://www.credly.com/badges/258dd3be-8470-4383-a136-d30d6129dced',
   },
   {
-    name: 'Data Analytics',
-    code: 'IBM',
-    issuer: 'IBM',
-    logo: '/logos/ibm.svg',
+    name: 'Hands-On Essentials Workshops and Badges',
+    code: 'Snowflake',
+    issuer: 'Snowflake',
+    logo: '/logos/snowflake.svg',
+    verifyUrl: LINKEDIN_CERTS,
+    additional: true,
+  },
+  {
+    name: 'Associate Data Practitioner',
+    code: 'Google Cloud',
+    issuer: 'Google Cloud',
+    logo: '/logos/googlecloud.svg',
     verifyUrl: LINKEDIN_CERTS,
   },
 ]
 
-export const education = {
-  school: 'Walchand Institute of Technology',
-  degree: 'B.Tech in Computer Science Engineering (AI & ML)',
-  period: '2021 — 2025',
-  score: 'CGPA 9.5 / 10',
-}
+export const education = [
+  {
+    level: 'B.Tech',
+    institution: 'Walchand Institute of Technology',
+    program: 'Computer Science and Engineering (AI & ML)',
+    period: '2021 — 2025',
+    score: 'CGPA 9.5 / 10',
+  },
+  {
+    level: 'Class XII',
+    institution: 'Kendriya Vidyalaya (KVS)',
+    program: 'PCMB',
+    period: null,
+    score: '94%',
+  },
+  {
+    level: 'Class X',
+    institution: 'Kendriya Vidyalaya (KVS)',
+    program: null,
+    period: null,
+    score: '94%',
+  },
+]
 
 export const achievements = [
   {
-    title: 'Smart India Hackathon Finalist',
-    detail: 'AI-Based Power System Vulnerability Detection',
+    title: 'Codex Hackathon APAC & MENA Runner-up',
+    detail: 'AI-powered staffing solution; runner-up among 126 teams.',
   },
   {
     title: 'Scopus-Indexed Publication',
     detail: 'ML-Based Legal Document Translation and Simplification',
+  },
+  {
+    title: 'Smart India Hackathon Finalist',
+    detail: 'AI-Based Power System Vulnerability Detection',
   },
 ]

@@ -35,9 +35,9 @@ export default function About() {
   }
 
   const lines = [
-    'I take data at its messiest and hand it back with structure, speed, and trust.',
-    'Batch or streaming, Bronze to Gold — I engineer flows that scale without drama.',
-    'So analytics teams ship insight instead of chasing broken jobs at 2am.',
+    'I build cloud-native data platforms and pipelines, from lakehouse ingestion and streaming to analytics-ready data products.',
+    'I bring AI into production workflows through computer vision, document intelligence, RAG, and natural-language analytics.',
+    'My toolkit spans Azure, Databricks, Snowflake, Microsoft Fabric, and Python, with a focus on reliable systems that help teams act on data.',
   ]
 
   return (
@@ -86,37 +86,38 @@ export default function About() {
               transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               transition: 'transform 0.25s cubic-bezier(0.22,1,0.36,1)',
             }}
-            className="glass relative w-full max-w-xs aspect-[4/5] p-6 flex flex-col justify-between overflow-hidden"
+            className="glass relative w-full max-w-sm p-4 overflow-hidden"
           >
-            <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-indigo-500/30 blur-3xl" />
-            <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-sky-500/20 blur-3xl" />
-
-            <div className="relative flex items-center justify-between">
-              <span className="text-xs tracking-[0.25em] uppercase text-white/55">Engineer</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+            <div className="relative mb-4 flex items-center justify-between gap-3">
+              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">Profile / Data + AI</span>
+              <span className="text-xs text-white/50">{profile.location}</span>
             </div>
 
-            <div className="relative flex flex-col items-center gap-4 my-auto">
-              <div className="w-32 h-32 overflow-hidden rounded-2xl border border-white/15 shadow-2xl ring-1 ring-white/10">
-                <img
-                  src="/portrait.jpg"
-                  alt={profile.name}
-                  loading="lazy"
-                  decoding="async"
-                  width={128}
-                  height={128}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="text-center">
-                <div className="font-display text-lg">{profile.name}</div>
-                <div className="text-xs text-white/50">{profile.location}</div>
-              </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15">
+              <img
+                src="/portrait.jpg"
+                alt={`${profile.name}, ${profile.role}`}
+                loading="lazy"
+                decoding="async"
+                width={640}
+                height={640}
+                className="h-full w-full object-cover object-[center_34%]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-4 text-[10px] font-medium uppercase tracking-[0.16em] text-white/75">
+                Endava · {profile.role}
+              </span>
             </div>
 
-            <div className="relative text-[11px] text-white/55 flex justify-between">
-              <span>DP-700 · DP-600</span>
-              <span>SnowPro · AWS</span>
+            <div className="relative mt-4">
+              <h3 className="font-display text-2xl font-semibold">{profile.name}</h3>
+              <p className="mt-1 text-sm text-white/55">{profile.role} · {profile.specialization}</p>
+            </div>
+
+            <div className="relative mt-5 flex flex-wrap gap-2">
+              <span className="glass-chip">Cloud data</span>
+              <span className="glass-chip">Applied AI</span>
+              <span className="glass-chip">Lakehouse + ML</span>
             </div>
           </div>
         </motion.div>
@@ -127,7 +128,7 @@ export default function About() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-4">
           {[
             { src: '/photos/desk.jpg', label: 'In the flow' },
-            { src: '/photos/temple.jpg', label: 'Konark, Odisha' },
+            { src: '/photos/temple.jpg', label: 'A change of pace', alt: 'Suraj visiting the Konark Sun Temple in Odisha' },
             { src: '/photos/mountains.jpg', label: 'Mountain reset' },
             { src: '/photos/bar.jpg', label: 'Off the clock' },
           ].map((p) => (
@@ -137,7 +138,7 @@ export default function About() {
             >
               <img
                 src={p.src}
-                alt={p.label}
+                alt={p.alt || p.label}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />

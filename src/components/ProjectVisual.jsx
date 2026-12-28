@@ -208,6 +208,54 @@ function Warehouse() {
   )
 }
 
+function Vision() {
+  return (
+    <Svg>
+      {[0, 1, 2].map((row) =>
+        [0, 1, 2].map((column) => (
+          <rect
+            key={`${row}-${column}`}
+            x={52 + column * 36}
+            y={24 + row * 25}
+            width="26"
+            height="17"
+            rx="3"
+            fill="rgba(255,255,255,0.18)"
+            stroke="rgba(255,255,255,0.38)"
+          />
+        )),
+      )}
+      <rect x="119" y="46" width="27" height="25" rx="4" fill="none" stroke="#fff" strokeWidth="2" />
+      <circle cx="132" cy="58" r="4" fill="#fff" className="viz-node" />
+      <path d="M166 42h28M166 58h38M166 74h22" stroke="rgba(255,255,255,0.72)" strokeWidth="2" />
+    </Svg>
+  )
+}
+
+function Cortex() {
+  return (
+    <Svg>
+      <rect x="38" y="23" width="114" height="72" rx="7" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.34)" />
+      <path d="M52 78h17V62h17V52h17V39h17" fill="none" stroke="#fff" strokeWidth="2" className="viz-flow" />
+      <path d="M170 36h38a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-18l-10 10v-10h-10a8 8 0 0 1-8-8V44a8 8 0 0 1 8-8Z" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.55)" />
+      <circle cx="180" cy="55" r="2" fill="#fff" />
+      <circle cx="191" cy="55" r="2" fill="#fff" />
+      <circle cx="202" cy="55" r="2" fill="#fff" />
+    </Svg>
+  )
+}
+
+function Chatbot() {
+  return (
+    <Svg>
+      <path d="M72 30h96a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10h-38l-18 15V82H72a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.55)" />
+      <path d="M82 48h68M82 61h49" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+      <circle cx="190" cy="77" r="16" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.65)" />
+      <path d="M183 77h14M190 70v14" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+    </Svg>
+  )
+}
+
 const SCENES = {
   lakehouse: Lakehouse,
   rag: Rag,
@@ -215,6 +263,9 @@ const SCENES = {
   fraud: Fraud,
   serverless: Serverless,
   warehouse: Warehouse,
+  vision: Vision,
+  cortex: Cortex,
+  chatbot: Chatbot,
 }
 
 export default function ProjectVisual({

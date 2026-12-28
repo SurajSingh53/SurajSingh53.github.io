@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { ArrowRight, Database, Layers, Boxes, Zap } from 'lucide-react'
+import { ArrowRight, Database, Layers, Boxes, Zap, Cloud, BrainCircuit } from 'lucide-react'
 import { profile } from '../data/content'
 import { shouldAnimateEntrance } from '../lib/prerender'
 import Magnetic from './Magnetic'
@@ -8,10 +8,12 @@ import Magnetic from './Magnetic'
 const EASE = [0.22, 1, 0.36, 1]
 
 const techCards = [
-  { icon: Database, label: 'Snowflake', sub: 'Cloud warehouse', pos: 'top-[3%] left-[26%]', delay: '0s' },
-  { icon: Layers, label: 'Delta Lake', sub: 'Lakehouse tables', pos: 'top-[27%] left-[50%]', delay: '0.8s' },
-  { icon: Boxes, label: 'Microsoft Fabric', sub: 'OneLake', pos: 'top-[53%] left-[8%]', delay: '1.6s' },
-  { icon: Zap, label: 'PySpark', sub: 'Distributed ETL', pos: 'top-[75%] left-[42%]', delay: '2.4s' },
+  { icon: Database, label: 'Snowflake', sub: 'Cortex AI · Cloud data', pos: 'top-[2%] left-[3%]', delay: '0s' },
+  { icon: Boxes, label: 'Databricks', sub: 'Lakehouse · ML', pos: 'top-[18%] left-[54%]', delay: '0.6s' },
+  { icon: Cloud, label: 'Azure', sub: 'Cloud-native platforms', pos: 'top-[34%] left-[3%]', delay: '1.2s' },
+  { icon: Layers, label: 'Microsoft Fabric', sub: 'OneLake analytics', pos: 'top-[50%] left-[54%]', delay: '1.8s' },
+  { icon: Zap, label: 'Distributed Data', sub: 'PySpark · Streaming', pos: 'top-[66%] left-[3%]', delay: '2.4s' },
+  { icon: BrainCircuit, label: 'Data + AI', sub: 'Computer vision · LLMs', pos: 'top-[82%] left-[54%]', delay: '3s' },
 ]
 
 const container = {
@@ -69,7 +71,7 @@ export default function Hero() {
       <motion.div
         style={{ x: gx, y: gy }}
         aria-hidden="true"
-        className="hidden lg:block absolute right-[5%] top-[12%] h-[350px] w-[420px] pointer-events-none"
+        className="hidden lg:block absolute right-[15%] top-[12%] h-[430px] w-[450px] pointer-events-none"
       >
         {techCards.map((c) => (
           <div
@@ -102,7 +104,7 @@ export default function Hero() {
             <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
             <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400" />
           </span>
-          Available for Data Engineering roles
+          {profile.location} · {profile.role} at Endava
         </motion.div>
 
         <motion.p variants={item} className="eyebrow mb-5">
@@ -112,7 +114,7 @@ export default function Hero() {
         <motion.h1
           variants={item}
           aria-label={profile.name}
-          className="font-display font-semibold tracking-tight leading-[1.05] text-[16vw] sm:text-[13vw] md:text-[9.5vw] pb-2"
+          className="font-display font-semibold tracking-tight leading-[1.05] text-7xl sm:text-8xl md:text-9xl pb-2"
         >
           <span className="block text-white">{profile.firstName}</span>
           <span className="block gradient-text pb-[0.12em]">{profile.lastName}</span>

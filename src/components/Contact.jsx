@@ -87,8 +87,8 @@ export default function Contact() {
 
             <Reveal i={1}>
               <p className="relative mt-6 max-w-lg mx-auto text-white/55">
-                Got data that deserves better? I'm open to Data Engineering roles and always down for
-                an ambitious pipeline. Let's build something teams rely on.
+                For conversations about data engineering, analytics platforms, or AI-enabled data
+                workflows, reach out.
               </p>
             </Reveal>
 
