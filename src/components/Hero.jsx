@@ -144,13 +144,6 @@ export default function Hero() {
           </Magnetic>
         </motion.div>
 
-        <motion.div variants={item} className="mt-14 flex flex-wrap gap-2.5">
-          {profile.stack.map((s) => (
-            <span key={s} className="glass-chip">
-              {s}
-            </span>
-          ))}
-        </motion.div>
       </motion.div>
 
       <ScrollIndicator play={play} />

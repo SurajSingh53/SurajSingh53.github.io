@@ -36,10 +36,11 @@ function ProjectCard({ p, i }) {
     <Reveal i={i % 2}>
       <article
         ref={ref}
+        tabIndex={0}
         onMouseMove={onMove}
         onMouseLeave={reset}
         style={style}
-        className="project-card glass group flex h-full flex-col overflow-hidden"
+        className="project-card glass group flex h-full flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70"
       >
         <div className="relative h-44 w-full">
           <ProjectVisual accent={p.accent} kind={p.kind} />
@@ -62,7 +63,7 @@ function ProjectCard({ p, i }) {
           </h3>
           <p className="mt-3 leading-relaxed text-white/60">{p.summary}</p>
 
-          <p className="pt-3 text-sm leading-relaxed text-white/55">{p.detail}</p>
+          <p className="project-detail text-sm leading-relaxed text-white/55">{p.detail}</p>
 
           <div className="mt-auto flex flex-wrap gap-2 pt-6">
             {p.tags.map((t) => (
@@ -75,16 +76,20 @@ function ProjectCard({ p, i }) {
             ))}
           </div>
           {p.logos?.length > 0 && (
-            <div className="mt-5 flex items-center gap-3" aria-label="Platform logos">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5" aria-label="Platform logos">
               {p.logos.map((logo) => (
-                <img
+                <span
                   key={logo.label}
-                  src={logo.src}
-                  alt={logo.label}
                   title={logo.label}
-                  loading="lazy"
-                  className="h-5 w-auto max-w-24 object-contain opacity-75"
-                />
+                  className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white p-2"
+                >
+                  <img
+                    src={logo.src}
+                    alt={logo.label}
+                    loading="lazy"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
               ))}
             </div>
           )}
@@ -125,7 +130,7 @@ export default function Projects() {
           </span>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 md:gap-6">
+        <div className="mt-14 grid items-stretch gap-5 md:grid-cols-2 md:gap-6">
           {projects.map((p, i) => (
             <ProjectCard key={p.title} p={p} i={i} />
           ))}

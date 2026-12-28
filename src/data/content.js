@@ -96,10 +96,10 @@ export const experience = [
     period: 'Feb 2025 — Present',
     current: true,
     points: [
-      'Developed a Flask service on Google Cloud Run using PyMuPDF, OCRmyPDF, Tesseract, and Gemini to extract fiscal year, revenue, expenses, and operating surplus from NGO reports.',
-      'Co-developed an AI guardrail framework covering PII/PHI, prompt limits, normalization, toxicity, prompt injection, jailbreaks, secrets, harmful content, and data leakage. Evaluated models with 50 test prompts and created 25 credential-spill and 30,000 safe prompts for regression testing.',
-      'Implemented and documented a local RAG pipeline with Python, Ollama, PostgreSQL, pgvector, and Podman. Measured processing latency at approximately 8 minutes per 1 MB PDF and 10–15 minutes per query.',
-      'Supported a pharmacy computer-vision project through image annotation, model evaluation, and development support for broken-pill and colour, shape, and size-anomaly detection; researched model licensing for commercial deployment.',
+      'Built a Flask service on Google Cloud Run with PyMuPDF, OCRmyPDF, Tesseract, and Gemini to extract 4 fiscal indicators from NGO reports: year, revenue, expenses, and operating surplus.',
+      'Evaluated an AI guardrail framework with 50 test prompts; authored 25 credential-spill cases and 30,000 safe prompts for regression coverage across PII/PHI, injection, toxicity, secrets, and data leakage.',
+      'Implemented a local Python RAG pipeline with Ollama, PostgreSQL/pgvector, and Podman; measured ~8 minutes to process a 1 MB PDF and 10–15 minutes per query.',
+      'Contributed image annotation and model evaluation to a pharmacy CV system flagging 3 pill issues: broken, wrong, and mixed pills; researched model licensing for commercial deployment.',
     ],
   },
   {
@@ -199,6 +199,7 @@ export const projects = [
     repoUrl: 'https://github.com/SurajSingh53/end-to-end-pipeline',
     logos: [
       { src: '/logos/apachekafka.svg', label: 'Apache Kafka' },
+      { src: '/logos/apacheairflow.svg', label: 'Apache Airflow' },
       { src: '/logos/snowflake.svg', label: 'Snowflake' },
     ],
     summary:
@@ -213,6 +214,10 @@ export const projects = [
     title: 'Streaming Fraud Detection Engine',
     kind: 'fraud',
     repoUrl: 'https://github.com/SurajSingh53',
+    logos: [
+      { src: '/logos/apachekafka.svg', label: 'Apache Kafka' },
+      { src: '/logos/databricks.svg', label: 'Databricks' },
+    ],
     year: '2025',
     summary:
       'Sub-second anomaly-scoring service on high-velocity transaction streams, flagging suspicious activity before settlement.',
@@ -226,6 +231,7 @@ export const projects = [
     title: 'Serverless Lakehouse on Azure',
     kind: 'serverless',
     repoUrl: 'https://github.com/SurajSingh53',
+    logos: [{ src: '/logos/microsoft.svg', label: 'Microsoft Azure & Fabric' }],
     year: '2024',
     summary:
       'Cost-efficient, fully serverless Lakehouse blueprint automating ingestion, transformation, and governance across domains.',
@@ -239,6 +245,10 @@ export const projects = [
     title: 'Retail Demand Forecasting Warehouse',
     kind: 'warehouse',
     repoUrl: 'https://github.com/SurajSingh53',
+    logos: [
+      { src: '/logos/snowflake.svg', label: 'Snowflake' },
+      { src: '/logos/apacheairflow.svg', label: 'Apache Airflow' },
+    ],
     year: '2024',
     summary:
       'Analytics warehouse powering SKU-level demand forecasts and inventory insights for merchandising teams.',
